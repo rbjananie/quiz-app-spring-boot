@@ -1,4 +1,4 @@
-package com.springApps.QuizApp.entities;
+package com.springApps.QuizApp.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
-import com.springApps.QuizApp.entities.Question;
+import com.springApps.QuizApp.entity.Question;
 import com.springApps.QuizApp.service.QuestionService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;

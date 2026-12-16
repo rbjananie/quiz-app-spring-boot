@@ -8,7 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import com.springApps.QuizApp.entities.Question;
+import com.springApps.QuizApp.entity.Question;
 import com.springApps.QuizApp.repository.QuestionRepository;
 
 @Service
