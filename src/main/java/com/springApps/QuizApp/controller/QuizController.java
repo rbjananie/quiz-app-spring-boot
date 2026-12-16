@@ -2,11 +2,18 @@ package com.springApps.QuizApp.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.http.ResponseEntity;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
+import com.springApps.QuizApp.entity.Question;
+import com.springApps.QuizApp.entity.QuestionWrapper;
 import com.springApps.QuizApp.service.QuizService;
 
 @RestController
@@ -23,6 +30,11 @@ public class QuizController {
             @RequestParam("title") String title) {
 
         return quizService.createQuiz(category, numQ, title);
+    }
+
+    @GetMapping("/get/{quizId}")
+    public ResponseEntity<List<QuestionWrapper>> getQuizQuestions(@PathVariable Long quizId) {
+        return quizService.getQuizQuestions(quizId);
     }
 
 }
