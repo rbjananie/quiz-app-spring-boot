@@ -14,7 +14,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import com.springApps.QuizApp.entity.Question;
 import com.springApps.QuizApp.entity.QuestionWrapper;
+import com.springApps.QuizApp.entity.Response;
 import com.springApps.QuizApp.service.QuizService;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController
 @RequestMapping("/quiz")
@@ -36,5 +39,11 @@ public class QuizController {
     public ResponseEntity<List<QuestionWrapper>> getQuizQuestions(@PathVariable Long quizId) {
         return quizService.getQuizQuestions(quizId);
     }
+
+    @PostMapping("/submit/{id}")
+    public ResponseEntity<Integer> submitQuiz(@PathVariable Long id, @RequestBody List<Response> responses) {
+        return quizService.calculateScore(id, responses);
+    }
+    
 
 }
